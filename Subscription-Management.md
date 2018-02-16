@@ -3,7 +3,7 @@ Limestone has one subscription per user. This means every user pays for access t
 Here is a list of user actions and the resulting change in state to the Stripe subscription, role of users and user convenience methods.
 
 | User Action | Stripe Subscription | Role | `trialing?` | `trial_expired?` | `past_due?` |
-| ---| --- | --- | --- | --- | --- | --- |
+| ---| --- | --- | --- | --- | --- |
 | Registered (no plan specified) | Subscription created with status 'trialing'. | basic | true | false | false |
 | Registered (Basic plan) | Subscription created with status 'trialing'. | basic | true | false | false |
 | Registered (Pro plan) | Subscription created with status 'trialing'. | pro | true | false | false |
@@ -13,5 +13,5 @@ Here is a list of user actions and the resulting change in state to the Stripe s
 | Upgrades to Basic from Pro | Subscription status still 'active'. Proration invoice attempted immediately. | (unchanged) | (unchanged) | false | false |
 | Downgrades to Pro from Basic | Subscription status still 'active'. Credit for prorated difference applied to customer immediately. | (unchanged) | (unchanged) | false | false |
 | Invoice payment fails | Subscription status 'past_due' | (unchanged) | false | false | true |
-| Invoice payment fails after grace period | Subscription status 'unpaid' | removed | false | true | true |
+| Invoice payment fails after grace period | Subscription status 'unpaid' | removed | false | false | true |
 | Cancels account | Subscription status 'canceled'. `at_period_end` is not currently used. Cancellation happens immediately. | removed | (unchanged) | false | false |
