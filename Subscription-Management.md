@@ -15,3 +15,5 @@ Here is a list of user actions and the resulting change in state to the Stripe s
 | Invoice payment fails | Subscription status 'past_due' | (unchanged) | false | false | true |
 | Invoice payment fails after grace period | Subscription status 'unpaid' | removed | false | false | true |
 | Cancels account | Subscription status 'canceled'. `at_period_end` is not currently used. Cancellation happens immediately. | removed | (unchanged) | false | false |
+
+To determine if a user is in good standing, you only really need to check their `role`. If it's not `removed`, they're in good standing.
