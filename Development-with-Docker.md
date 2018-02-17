@@ -23,7 +23,7 @@ Just running `docker-compose exec website bundle` will put the machine's Gemfile
 ***
 
 ## Stopping services
-To stop services, cmd/ctrl+c from the terminal you wrote `docker-compose up` from will send the terminate signal to all running processes. There's a bug in Docker where sometimes it will instead output `ERROR: Aborting`. In this event, running `docker-compose down` will kill the still running processes.
+To stop services, ctrl+c from the terminal you wrote `docker-compose up` from will send the terminate signal to all running processes. There's a bug in Docker where sometimes it will instead output `ERROR: Aborting`. In this event, running `docker-compose down` will kill the still running processes.
 
 To start your environment over, you can delete all volumes while shutting down with `docker-compose down -v`. This will delete your database and return your disk to it's original state. All uploads in the `storage` folder would be removed.
 
