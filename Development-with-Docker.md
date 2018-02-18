@@ -18,7 +18,7 @@ For example, `docker-compose exec website rails routes`.
 
 ### Bundler
 
-Just running `docker-compose exec website bundle` will put the machine's Gemfile.lock in a bad state when restarting. Rebuilding with `docker-compose up --build` will fix this. It won't take as long as it did the first time because Docker layers are smart.
+Just running `docker-compose exec website bundle` will put the machine's Gemfile.lock in a bad state when restarting. The image will also need to be rebuilt with `docker-compose up --build`. It won't take as long as it did the first time because Docker layers are smart.
 
 ***
 
