@@ -32,10 +32,10 @@ I use the [Jet CLI](https://documentation.codeship.com/pro/jet-cli/installation/
 1. Install the Jet CLI. On Mac you can do that with `brew cask install jet`.
 2. `jet generate` will make your codeship.aes file.
 3. Customize and rename your `.env-example` file as `.env`.
-4. `jet encrypt .env .env-encrypted` will encrypt your .env file and save the result to .env-encrypted. You can keep this file in your source control safely.
+4. `jet encrypt .env .env.encrypted` will encrypt your .env file and save the result to .env.encrypted. You can keep this file in your source control safely.
 5. **Remember to keep your .aes files and .env out of source control**. If you accidentally commit and push them, reroll all keys and secrets within, and remove any sensitive files. Even if the repo is private.
 
-With the .env-encrypted file in place you're now able to hook up codeship testing to your repo - codeship-services and codeship-steps.yml is already in place. You can run a local version of these tests with `jet steps`. This replicates the full cloud test environment locally 👍.
+With the .env.encrypted file in place you're now able to hook up codeship testing to your repo - codeship-services and codeship-steps.yml are already in place. You can run a local version of these tests with `jet steps`. This replicates the full cloud test environment locally 👍.
 
 ## Learning More
 
