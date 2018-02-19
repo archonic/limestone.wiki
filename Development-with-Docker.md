@@ -22,11 +22,21 @@ Just running `docker-compose exec website bundle` will put the machine's Gemfile
 
 ***
 
-## Stopping services
+## Stopping Services
 To stop services, ctrl+c from the terminal you wrote `docker-compose up` from will send the terminate signal to all running processes. There's a bug in Docker where sometimes it will instead output `ERROR: Aborting`. In this event, running `docker-compose down` will kill the still running processes.
 
 To start your environment over, you can delete all volumes while shutting down with `docker-compose down -v`. This will delete your database and return your disk to it's original state. All uploads in the `storage` folder would be removed.
 
-## Learning more
+## ENV Variables
+I use the [Jet CLI](https://documentation.codeship.com/pro/jet-cli/installation/) to encrypt the .env file. First time setup goes like this:
+1. Install the Jet CLI. On Mac you can do that with `brew cask install jet`.
+2. `jet generate` will make your codeship.aes file.
+3. Customize and rename your `.env-example` file as `.env`.
+4. `jet encrypt .env .env-encrypted` will encrypt your .env file and save the result to .env-encrypted. You can keep this file in your source control safely.
+5. **Remember to keep your .aes files and .env out of source control**. If you accidentally commit and push them, reroll all keys and secrets within, and remove any sensitive files. Even if the repo is private.
+
+With the .env-encrypted file in place you're now able to hook up codeship testing to your repo - codeship-services and codeship-steps.yml is already in place. You can run a local version of these tests with `jet steps`. This replicates the full cloud test environment locally 👍.
+
+## Learning More
 
 If you want to know more about how Docker works (it's pretty neat), I recommend the [Dive into Docker](https://diveintodocker.com/) course by Nick Janetakis.
