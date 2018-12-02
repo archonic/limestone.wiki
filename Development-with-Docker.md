@@ -5,7 +5,7 @@ After getting the docker machines and services running with `docker-compose up`,
 ```
 docker attach limestone_{service}_1`
 ```
-where `{service}` could be `website`. This will follow the server output and using pry or byebug will be interactive. You could also run `docker attach limestone_sidekiq_1` to attach to the background processor.
+where `{service}` could be `web`. This will follow the server output and using pry or byebug will be interactive. You could also run `docker attach limestone_sidekiq_1` to attach to the background processor.
 
 
 ***
@@ -14,18 +14,18 @@ To run rails/rake (same thing now) or bundler, you can use
 ```
 docker-compose exec {service} rails ...`
 ```
-For example, `docker-compose exec website rails routes`.
+For example, `docker-compose exec website rails routes` or `docker-compose exec web rails c`.
 
 ### Bundler
 
-Just running `docker-compose exec website bundle` will put the machine's Gemfile.lock in a bad state when restarting. The image will also need to be rebuilt with `docker-compose up --build`. It won't take as long as it did the first time because Docker layers are smart.
+Just running `docker-compose exec website bundle` will put the machine's Gemfile.lock in a bad state when restarting. The image will also need to be rebuilt with `docker-compose up --build`. It won't take as long as it did the first time because of cached Docker layers.
 
 ***
 
 ## Stopping Services
 To stop services, ctrl+c from the terminal you wrote `docker-compose up` from will send the terminate signal to all running processes. There's a bug in Docker where sometimes it will instead output `ERROR: Aborting`. In this event, running `docker-compose down` will kill the still running processes.
 
-To start your environment over, you can delete all volumes while shutting down with `docker-compose down -v`. This will delete your database and return your disk to it's original state. All uploads in the `storage` folder would be removed.
+To start your environment over, you can delete all volumes while shutting down with `docker-compose down -v`. This will delete your database and return your disk to its original state. All uploads in the `storage` folder would be removed.
 
 ## ENV Variables
 I use the [Jet CLI](https://documentation.codeship.com/pro/jet-cli/installation/) to encrypt the .env file. First time setup goes like this:
