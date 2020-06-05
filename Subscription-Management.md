@@ -1,4 +1,4 @@
-Limestone has one subscription per user. This means every user pays for access to the application after their free trial period. If you're looking for one subscription per account in a multi-tenant setup, Limestone Accounts will be under development soon.
+Limestone has one subscription per user. This means every user pays for access to the application after their free trial period. If you're looking for one subscription per account in a multi-tenant setup, check out [Limestone Accounts](https://github.com/archonic/limestone-accounts).
 
 Here is a list of user actions and the resulting change in state to the Stripe subscription, role of users and user convenience methods.
 
