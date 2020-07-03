@@ -33,14 +33,18 @@ Docker images can occupy a lot of space over time. You can clean up unused resou
 You can manually clean up Docker images by listing them with `docker image ls` and delete them with `docker image rm {IMAGE ID} {IMAGE ID}...`.
 
 ## ENV Variables
-I've used the [Jet CLI](https://documentation.codeship.com/pro/jet-cli/installation/) to encrypt the .env file. First time setup goes like this:
+In development, the .env file is used to inject environment variables into the image using Docker Compose. This means you need to restart (`ctrl/cmd + c` & `docker-compose up`) for your edited .env file to take effect.
+
+For the test environment, you can use the Jet CLI tool for Codeship, or for CircleCI you can enter ENV vars in the project settings.
+
+First time setup of [Jet CLI](https://documentation.codeship.com/pro/jet-cli/installation/) goes like this:
 1. Install the Jet CLI. On Mac you can do that with `brew cask install jet`.
 2. `jet generate` will make your codeship.aes file.
 3. Customize and rename your `.env-example` file as `.env`.
 4. `jet encrypt .env .env.encrypted` will encrypt your .env file and save the result to .env.encrypted. You can keep this file in your source control safely.
 5. **Remember to keep your .aes files and .env out of source control**. If you accidentally commit and push them, roll all keys and secrets within, and remove any sensitive files. Even if the repo is private.
 
-With the .env.encrypted file in place you're now able to hook up codeship testing to your repo - codeship-services and codeship-steps.yml are already in place. You can run a local version of these tests with `jet steps`. This replicates the full cloud test environment locally 👍.
+With the .env.encrypted file in place you're now able to hook up Codeship testing to your repo - codeship-services and codeship-steps.yml are already in place. You can run a local version of these tests with `jet steps`. This replicates the full cloud test environment locally 👍.
 
 ## Learning More
 
