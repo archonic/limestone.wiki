@@ -27,6 +27,12 @@ To stop services, ctrl+c from the terminal you wrote `docker-compose up` from wi
 
 To start your environment over, you can delete all volumes while shutting down with `docker-compose down -v`. This will delete your database and return your disk to its original state. All uploads in the `storage` folder would be removed.
 
+## Redis startup time
+
+Redis is configured to use an AOF (Append-Only File) for persistence. This means that it writes all diffs to a file to reconstruct the current state. Over time redis will take longer to start up which can cause the Sidekiq service to fail on startup. There is a `sleep` command in config/inititalizers/sidekiq.rb to wait for the AOF file to be loaded since docker-compose only has knowledge of if Redis started, and not if it's ready to receive commands. If the redis service starts to take longer than the sidekiq sleep, you can rewrite the AOF file by running:
+
+`docker-compose exec redis redis-cli -a yourpassword` then `BGREWRITEAOF`
+
 ## Running out of disk space
 Docker images can occupy a lot of space over time. You can clean up unused resources with the command `docker system prune`. If you want to delete everything, including resources still being used **(this includes your database, redis data and uploads)**, you can use `docker system prune -a`.
 
