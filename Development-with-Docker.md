@@ -3,10 +3,12 @@ Developing with Docker is just as comfortable as rbenv or rvm and the typical `r
 
 After getting the docker machines and services running with `docker-compose up`, you can attach to an individual service with:
 ```
-docker attach limestone_{service}_1`
+docker attach limestone_{service}_1
 ```
 where `{service}` could be `web`. This will follow the server output and using pry or byebug will be interactive. You could also run `docker attach limestone_sidekiq_1` to attach to the background processor.
 
+## Solve Docker Clockdrift
+Integrating with outside services like Stripe, you may get a 400 Bad Request response with the message "Timestamp outside the tolerance zone". On Mac OSx, the host machine sleeping can cause a clock drift with the Docker machine. Restarting the Docker daemon (from the notification bar) will set the Docker machine time to the same as the host. You can ensure the host has the right time with `sudo ntpdate -u time.apple.com`.
 
 ***
 ## Commands
